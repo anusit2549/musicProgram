@@ -6,25 +6,37 @@
     <link rel="stylesheet" href="style.css">
     <title>Music for Me</title>
 </head>
-
 <body>
+    <!-- Custom title bar: provides a region for dragging the Electron window. -->
     <header class="titlebar">Music for Me</header>
-    <div class="player-card">
+
+    <main class="player-card">
+        <!-- Hidden audio element: custom controls in player.js control playback. -->
         <audio id="player"></audio>
+
+        <!-- Mascot and currently selected song. -->
         <img src="images.jpg" class="mascot" alt="Chibi boy">
         <h2 id="songTitle"></h2>
-         <input type="range" id="progress" min="0" max="100" value="0" step="0.1">
-    <div class="time-row">
-        <span id="currentTime">0:00</span>
-        <span id="duration">0:00</span>
-    </div>
-    <div class="controls">
-        <button id="prevButton">Prev</button>
-        <button id="playButtom">Play</button>
-        <button id="nextButton">Next</button>
-    </div>
-    <input type="range" id="volumeSlider" min="0" max="100" value="100">
-</div>
+
+        <!-- Seek slider and elapsed/total playback time. -->
+        <input type="range" id="progress" min="0" max="100" value="0" step="0.1" aria-label="Playback progress">
+        <div class="time-row">
+            <span id="currentTime">0:00</span>
+            <span id="duration">0:00</span>
+        </div>
+
+        <!-- Playback controls: previous, play/pause and next. -->
+        <div class="controls">
+            <button id="prevButton" type="button">Prev</button>
+            <button id="playButton" type="button">Play</button>
+            <button id="nextButton" type="button">Next</button>
+        </div>
+
+        <!-- Volume slider uses percentages from 0 to 100. -->
+        <input type="range" id="volumeSlider" min="0" max="100" value="100" aria-label="Volume">
+    </main>
+
+    <!-- Run the JavaScript after all interface elements have been created. -->
     <script src="player.js"></script>
 </body>
 </html>

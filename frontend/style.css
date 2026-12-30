@@ -1,37 +1,11 @@
-.player-card {
-    width: 320px;
-    padding: 20px;
-    background-color: #fbfbfb;
-    border-radius: 24px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-.controls {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
+/* Local font: bundled with the app so it also works offline. */
+@font-face {
+    font-family: 'Mitr';
+    src: url('fonts/Mitr-Regular.ttf') format('truetype');
+    font-weight: 400;
 }
 
-.controls button {
-    border: none;
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
-    background-color: #f0cff4;
-    cursor: pointer;
-}
-
-#progress {
-    width: 100%;
-    accent-color: #a594cf;
-}
-.time-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-}
+/* Page layout: center the player card in the application window. */
 body {
     margin: 0;
     min-height: 100vh;
@@ -41,23 +15,8 @@ body {
     background-color: #f4f0fa;
     font-family: 'Mitr', sans-serif;
 }
-.mascot {
-    width: 180px;
-    align-self: center;
-}
 
-#volumeSlider {
-    width: 100%;
-    accent-color: #8d729f;
-    cursor: pointer;
-}
-@keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-}
-.mascot.playing {
-    animation: bounce 1.5s ease-in-out infinite;
-}
+/* Custom title bar: Electron uses this region to drag the window. */
 .titlebar {
     position: fixed;
     top: 0;
@@ -70,16 +29,81 @@ body {
     box-sizing: border-box;
     -webkit-app-region: drag;
 }
-@font-face {
-    font-family: 'Mitr';
-    src: url('fonts/Mitr-Regular.ttf') format('truetype');
-    font-weight: 400;
+
+/* Player card: a vertical stack of the mascot and playback controls. */
+.player-card {
+    width: 320px;
+    padding: 20px;
+    background-color: #fbfbfb;
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
-button {
-    font-family: inherit;
+
+/* Mascot and song title. */
+.mascot {
+    width: 180px;
+    align-self: center;
 }
+
 #songTitle {
     font-size: 18px;
     font-weight: 400;
     text-align: center;
+}
+
+/* Progress slider and time labels. */
+#progress {
+    width: 100%;
+    accent-color: #a594cf;
+}
+
+.time-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+/* Playback controls: align all three buttons in a horizontal row. */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+button {
+    font-family: inherit;
+}
+
+.controls button {
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    background-color: #f0cff4;
+    cursor: pointer;
+}
+
+/* Volume slider: matches the pastel color palette. */
+#volumeSlider {
+    width: 100%;
+    accent-color: #8d729f;
+    cursor: pointer;
+}
+
+/* Mascot animation: only active while the audio is playing. */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.mascot.playing {
+    animation: bounce 1.5s ease-in-out infinite;
 }
