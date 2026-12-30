@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Music for Me</title>
+</head>
+
+<body>
+    <header class="titlebar">Music for Me</header>
+    <div class="player-card">
+        <audio id="player"></audio>
+        <img src="images.jpg" class="mascot" alt="Chibi boy">
+        <h2 id="songTitle"></h2>
+         <input type="range" id="progress" min="0" max="100" value="0" step="0.1">
+    <div class="time-row">
+        <span id="currentTime">0:00</span>
+        <span id="duration">0:00</span>
+    </div>
+    <div class="controls">
+        <button id="prevButton">Prev</button>
+        <button id="playButtom">Play</button>
+        <button id="nextButton">Next</button>
+    </div>
+    <input type="range" id="volumeSlider" min="0" max="100" value="100">
+</div>
+    <script src="player.js"></script>
+</body>
+</html>
